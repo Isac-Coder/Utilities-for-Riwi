@@ -1,0 +1,404 @@
+================================================================
+         GUÍA COMPLETA DE JAVASCRIPT - CONCEPTOS Y COMANDOS
+================================================================
+
+¿QUÉ ES JAVASCRIPT?
+--------------------
+JavaScript (JS) es un lenguaje de programación interpretado, dinámico
+y orientado a objetos. Es uno de los pilares del desarrollo web junto
+con HTML y CSS. Permite agregar interactividad, lógica y dinamismo
+a las páginas web. También se usa en el servidor con Node.js.
+
+================================================================
+1. VARIABLES
+================================================================
+
+Las variables almacenan datos. Hay tres formas de declararlas:
+
+  var nombre = "Pedro";     // Antigua, evitar usar
+  let edad = 25;            // Moderna, puede cambiar
+  const PI = 3.1416;        // Constante, no puede cambiar
+
+Ejemplo:
+  let ciudad = "Bogotá";
+  ciudad = "Medellín";      // ✅ Permitido con let
+  const pais = "Colombia";
+  pais = "Argentina";       // ❌ Error: no se puede reasignar const
+
+================================================================
+2. TIPOS DE DATOS
+================================================================
+
+  let texto    = "Hola mundo";          // String (cadena de texto)
+  let numero   = 42;                    // Number (número)
+  let decimal  = 3.14;                  // Number (decimal)
+  let activo   = true;                  // Boolean (verdadero/falso)
+  let vacio    = null;                  // Null (vacío intencional)
+  let sinDef   = undefined;             // Undefined (no definido)
+  let lista    = [1, 2, 3];            // Array (arreglo)
+  let objeto   = { nombre: "Ana" };    // Object (objeto)
+
+Verificar tipo:
+  console.log(typeof texto);   // "string"
+  console.log(typeof numero);  // "number"
+  console.log(typeof activo);  // "boolean"
+
+================================================================
+3. OPERADORES
+================================================================
+
+--- Aritméticos ---
+  5 + 3   // 8  (suma)
+  5 - 3   // 2  (resta)
+  5 * 3   // 15 (multiplicación)
+  5 / 2   // 2.5 (división)
+  5 % 2   // 1  (módulo / resto)
+  2 ** 3  // 8  (potencia)
+
+--- Comparación ---
+  5 == "5"    // true  (igual, no compara tipo)
+  5 === "5"   // false (igual estricto, compara tipo)
+  5 != 3      // true  (diferente)
+  5 !== "5"   // true  (diferente estricto)
+  5 > 3       // true
+  5 < 3       // false
+  5 >= 5      // true
+  5 <= 4      // false
+
+--- Lógicos ---
+  true && false   // false (AND - ambos deben ser true)
+  true || false   // true  (OR - al menos uno true)
+  !true           // false (NOT - niega el valor)
+
+================================================================
+4. CONDICIONALES
+================================================================
+
+--- if / else if / else ---
+
+  let nota = 75;
+
+  if (nota >= 90) {
+    console.log("Excelente");
+  } else if (nota >= 70) {
+    console.log("Aprobado");
+  } else {
+    console.log("Reprobado");
+  }
+  // Resultado: "Aprobado"
+
+--- Operador Ternario ---
+
+  let edad = 20;
+  let acceso = edad >= 18 ? "Mayor de edad" : "Menor de edad";
+  console.log(acceso); // "Mayor de edad"
+
+--- Switch ---
+
+  let dia = "lunes";
+
+  switch (dia) {
+    case "lunes":
+      console.log("Inicio de semana");
+      break;
+    case "viernes":
+      console.log("Fin de semana");
+      break;
+    default:
+      console.log("Día regular");
+  }
+
+================================================================
+5. BUCLES (LOOPS)
+================================================================
+
+--- for ---
+
+  for (let i = 0; i < 5; i++) {
+    console.log("Vuelta número: " + i);
+  }
+  // Imprime del 0 al 4
+
+--- while ---
+
+  let contador = 0;
+  while (contador < 3) {
+    console.log("Contador: " + contador);
+    contador++;
+  }
+
+--- for...of (para arrays) ---
+
+  let frutas = ["mango", "pera", "uva"];
+  for (let fruta of frutas) {
+    console.log(fruta);
+  }
+
+--- for...in (para objetos) ---
+
+  let persona = { nombre: "Luis", edad: 30 };
+  for (let clave in persona) {
+    console.log(clave + ": " + persona[clave]);
+  }
+
+================================================================
+6. FUNCIONES
+================================================================
+
+--- Función tradicional ---
+
+  function saludar(nombre) {
+    return "Hola, " + nombre + "!";
+  }
+  console.log(saludar("Carlos")); // "Hola, Carlos!"
+
+--- Función flecha (Arrow Function) ---
+
+  const sumar = (a, b) => a + b;
+  console.log(sumar(4, 6)); // 10
+
+--- Función con valor por defecto ---
+
+  function presentar(nombre = "Invitado") {
+    return "Bienvenido, " + nombre;
+  }
+  console.log(presentar());          // "Bienvenido, Invitado"
+  console.log(presentar("Sofía"));   // "Bienvenido, Sofía"
+
+================================================================
+7. ARRAYS (ARREGLOS)
+================================================================
+
+  let colores = ["rojo", "verde", "azul"];
+
+--- Métodos más usados ---
+
+  colores.push("amarillo");         // Agrega al final
+  colores.pop();                    // Elimina el último
+  colores.unshift("blanco");        // Agrega al inicio
+  colores.shift();                  // Elimina el primero
+  colores.length;                   // Cantidad de elementos: 3
+  colores.indexOf("verde");         // Posición del elemento: 1
+  colores.includes("rojo");         // ¿Existe? → true
+
+--- map() - Transforma cada elemento ---
+
+  let numeros = [1, 2, 3, 4];
+  let dobles = numeros.map(n => n * 2);
+  console.log(dobles); // [2, 4, 6, 8]
+
+--- filter() - Filtra elementos ---
+
+  let mayores = numeros.filter(n => n > 2);
+  console.log(mayores); // [3, 4]
+
+--- reduce() - Acumula un resultado ---
+
+  let suma = numeros.reduce((acum, n) => acum + n, 0);
+  console.log(suma); // 10
+
+--- find() - Encuentra el primero que cumple condición ---
+
+  let encontrado = numeros.find(n => n > 2);
+  console.log(encontrado); // 3
+
+--- forEach() - Itera sin retornar nada ---
+
+  numeros.forEach(n => console.log(n));
+
+================================================================
+8. OBJETOS
+================================================================
+
+  let auto = {
+    marca: "Toyota",
+    modelo: "Corolla",
+    año: 2022,
+    arrancar: function() {
+      return "Vroom! El " + this.marca + " arrancó.";
+    }
+  };
+
+  console.log(auto.marca);       // "Toyota"
+  console.log(auto["modelo"]);   // "Corolla"
+  console.log(auto.arrancar());  // "Vroom! El Toyota arrancó."
+
+--- Agregar y eliminar propiedades ---
+
+  auto.color = "rojo";       // Agregar
+  delete auto.año;           // Eliminar
+
+--- Destructuring (desestructuración) ---
+
+  const { marca, modelo } = auto;
+  console.log(marca);   // "Toyota"
+  console.log(modelo);  // "Corolla"
+
+--- Spread operator (...) ---
+
+  let copia = { ...auto, color: "azul" };
+
+================================================================
+9. STRINGS (CADENAS DE TEXTO)
+================================================================
+
+  let texto = "JavaScript es genial";
+
+  texto.length;                      // 20 (longitud)
+  texto.toUpperCase();               // "JAVASCRIPT ES GENIAL"
+  texto.toLowerCase();               // "javascript es genial"
+  texto.includes("genial");          // true
+  texto.indexOf("es");               // 11
+  texto.replace("genial", "increíble"); // "JavaScript es increíble"
+  texto.split(" ");                  // ["JavaScript", "es", "genial"]
+  texto.trim();                      // Elimina espacios al inicio/fin
+  texto.slice(0, 10);                // "JavaScript"
+
+--- Template Literals (plantillas literales) ---
+
+  let nombre = "María";
+  let edad = 28;
+  console.log(`Me llamo ${nombre} y tengo ${edad} años.`);
+  // "Me llamo María y tengo 28 años."
+
+================================================================
+10. MANEJO DE ERRORES
+================================================================
+
+  try {
+    let resultado = 10 / 0;
+    if (!isFinite(resultado)) throw new Error("División inválida");
+    console.log(resultado);
+  } catch (error) {
+    console.log("Error capturado: " + error.message);
+  } finally {
+    console.log("Esto siempre se ejecuta");
+  }
+
+================================================================
+11. PROMESAS Y ASINCRONÍA
+================================================================
+
+--- Promise ---
+
+  const promesa = new Promise((resolve, reject) => {
+    let exito = true;
+    if (exito) {
+      resolve("Operación exitosa");
+    } else {
+      reject("Algo salió mal");
+    }
+  });
+
+  promesa
+    .then(resultado => console.log(resultado))
+    .catch(error => console.log(error));
+
+--- async / await ---
+
+  async function obtenerDatos() {
+    try {
+      let respuesta = await fetch("https://api.ejemplo.com/datos");
+      let datos = await respuesta.json();
+      console.log(datos);
+    } catch (error) {
+      console.log("Error:", error);
+    }
+  }
+
+  obtenerDatos();
+
+================================================================
+12. MANIPULACIÓN DEL DOM (en el navegador)
+================================================================
+
+El DOM (Document Object Model) es la representación del HTML en JS.
+
+--- Seleccionar elementos ---
+
+  document.getElementById("miId");
+  document.querySelector(".miClase");
+  document.querySelectorAll("p");
+
+--- Modificar contenido ---
+
+  let titulo = document.getElementById("titulo");
+  titulo.textContent = "Nuevo título";
+  titulo.innerHTML = "<strong>Título en negrita</strong>";
+
+--- Modificar estilos ---
+
+  titulo.style.color = "blue";
+  titulo.style.fontSize = "24px";
+
+--- Eventos ---
+
+  let boton = document.getElementById("btn");
+  boton.addEventListener("click", function() {
+    alert("¡Botón presionado!");
+  });
+
+--- Crear y agregar elementos ---
+
+  let nuevoParrafo = document.createElement("p");
+  nuevoParrafo.textContent = "Soy un párrafo nuevo";
+  document.body.appendChild(nuevoParrafo);
+
+================================================================
+13. CONSOLE (herramienta de depuración)
+================================================================
+
+  console.log("Mensaje normal");
+  console.warn("Advertencia");
+  console.error("Error");
+  console.table([{nombre:"Ana", edad:25}, {nombre:"Luis", edad:30}]);
+  console.time("inicio");
+  // ...código...
+  console.timeEnd("inicio"); // Mide el tiempo transcurrido
+
+================================================================
+14. MÉTODOS ÚTILES MISCELÁNEOS
+================================================================
+
+--- Math ---
+
+  Math.round(4.7);    // 5  (redondea)
+  Math.floor(4.9);    // 4  (hacia abajo)
+  Math.ceil(4.1);     // 5  (hacia arriba)
+  Math.max(3, 7, 2);  // 7  (máximo)
+  Math.min(3, 7, 2);  // 2  (mínimo)
+  Math.random();      // Número aleatorio entre 0 y 1
+  Math.abs(-5);       // 5  (valor absoluto)
+  Math.sqrt(16);      // 4  (raíz cuadrada)
+
+--- Conversión de tipos ---
+
+  Number("42");         // 42     (string → number)
+  String(42);           // "42"   (number → string)
+  Boolean(0);           // false  (0 → boolean)
+  Boolean("hola");      // true   (string no vacío → boolean)
+  parseInt("10.5px");   // 10     (extrae entero)
+  parseFloat("3.14m");  // 3.14   (extrae decimal)
+
+--- JSON ---
+
+  let objeto = { nombre: "Ana", edad: 25 };
+  let json = JSON.stringify(objeto);     // Objeto → String JSON
+  let obj2 = JSON.parse(json);           // String JSON → Objeto
+
+================================================================
+BUENAS PRÁCTICAS
+================================================================
+
+  ✅ Usa const por defecto; let solo si el valor cambiará.
+  ✅ Usa === en lugar de == para comparaciones estrictas.
+  ✅ Nombra variables y funciones de forma descriptiva.
+  ✅ Usa arrow functions para código más limpio.
+  ✅ Comenta tu código cuando sea necesario.
+  ✅ Maneja siempre los errores con try/catch en código async.
+  ❌ Evita usar var (alcance impredecible).
+  ❌ No uses nombres de variable como: x, a, data1 (sin contexto).
+
+================================================================
+        Guía elaborada para aprendizaje de JavaScript - 2025
+================================================================
